@@ -90,16 +90,6 @@ load_airway_counts <- function(data_dir = NULL) {
     return(list(se = se, source = "Bioconductor package airway (GSE52778)"))
   }
 
-  # Optional Kaggle attachment (same GEO experiment, scaled counts).
-  kaggle_counts <- "/kaggle/input/indian-women-in-defense/airway_scaledcounts.csv"
-  kaggle_meta <- "/kaggle/input/indian-women-in-defense/airway_metadata.csv"
-  if (file.exists(kaggle_counts) && file.exists(kaggle_meta)) {
-    counts <- as.matrix(utils::read.csv(kaggle_counts, row.names = 1, check.names = FALSE))
-    meta <- utils::read.csv(kaggle_meta, stringsAsFactors = FALSE)
-    se <- scaled_counts_to_se(counts, meta)
-    return(list(se = se, source = "Kaggle dataset usharengaraju/indian-women-in-defense"))
-  }
-
   # Local copy committed for offline reproduction, if present.
   if (!is.null(data_dir)) {
     local_rds <- file.path(data_dir, "airway_se.rds")
@@ -109,24 +99,7 @@ load_airway_counts <- function(data_dir = NULL) {
     }
   }
 
-  stop("Could not load the airway dataset from Bioconductor, Kaggle input, or data/.")
-}
-
-scaled_counts_to_se <- function(counts, meta) {
-  # Fallback constructor used only if the Bioconductor object is unavailable.
-  stopifnot(ncol(counts) == nrow(meta))
-  if (!all(colnames(counts) %in% meta$id) && "id" %in% names(meta)) {
-    counts <- counts[, meta$id, drop = FALSE]
-  }
-  rownames(meta) <- if ("id" %in% names(meta)) meta$id else rownames(meta)
-  meta$dex <- ifelse(meta$dex %in% c("trt", "treated", "dex"), "trt", "untrt")
-  meta$cell <- if ("cell" %in% names(meta)) meta$cell else meta$celltype
-  meta$dex <- factor(meta$dex, levels = c("untrt", "trt"))
-  meta$cell <- factor(meta$cell)
-  SummarizedExperiment::SummarizedExperiment(
-    assays = list(counts = round(counts)),
-    colData = meta
-  )
+  stop("Could not load the airway dataset from the Bioconductor airway package or data/airway_se.rds.")
 }
 
 prepare_coldata <- function(se) {
