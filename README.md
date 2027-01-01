@@ -9,7 +9,7 @@ Glucocorticoids such as dexamethasone are first-line anti-inflammatory drugs in 
 - Analysis object: Bioconductor package [`airway`](https://bioconductor.org/packages/airway) (gene-level counts for the four dexamethasone / untreated pairs)
 - Design: four primary human airway smooth muscle cell lines (N61311, N052611, N080611, N061011), each sequenced untreated and after dexamethasone. 63,677 Ensembl genes × 8 libraries.
 
-The notebook loads counts from the `airway` package. A compact RDS copy is stored in `data/` for offline inspection (5.5 MB). Optional Kaggle attachment with the same experiment: [RNA-seq Airway Data](https://www.kaggle.com/datasets/usharengaraju/indian-women-in-defense). Internet must be on if that attachment is not used, because the notebook installs Bioconductor packages and can download the Hallmark GMT.
+The notebook loads counts from the Bioconductor `airway` package. A compact RDS copy is stored in `data/` for offline inspection (5.5 MB). No Kaggle dataset attachment is required. Internet must be on for a Kaggle run, because the notebook installs Bioconductor packages, including `airway`, and can download the Hallmark GMT.
 
 ## Methods
 

@@ -44,7 +44,7 @@ cells = [
 
 **Design.** Four primary cell lines, each with an untreated and a treated library (Himes et al., *PLoS ONE* 2014; GEO [GSE52778](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE52778)). The paired layout is the reason the model is `~ cell + dex`.
 
-This notebook is self-contained. It installs missing Bioconductor packages, loads the public count matrix, and writes figures and tables. On Kaggle, turn **Internet** on. The optional Kaggle dataset [RNA-seq Airway Data](https://www.kaggle.com/datasets/usharengaraju/indian-women-in-defense) can be attached as a fallback; the notebook does not require it.
+This notebook is self-contained. It installs missing Bioconductor packages, loads the public count matrix from the `airway` package, and writes figures and tables. On Kaggle, turn **Internet** on. No Kaggle dataset attachment is required.
 """
     ),
     md(
