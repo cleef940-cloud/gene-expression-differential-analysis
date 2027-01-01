@@ -9,7 +9,7 @@ Glucocorticoids such as dexamethasone are first-line anti-inflammatory drugs in 
 - Analysis object: Bioconductor package [`airway`](https://bioconductor.org/packages/airway) (gene-level counts for the four dexamethasone / untreated pairs)
 - Design: four primary human airway smooth muscle cell lines (N61311, N052611, N080611, N061011), each sequenced untreated and after dexamethasone. 63,677 Ensembl genes × 8 libraries.
 
-The notebook loads counts from the Bioconductor `airway` package. A compact RDS copy is stored in `data/` for offline inspection (5.5 MB). No Kaggle dataset attachment is required. Internet must be on for a Kaggle run, because the notebook installs Bioconductor packages, including `airway`, and can download the Hallmark GMT.
+The R notebook loads counts from the Bioconductor `airway` package. A compact RDS copy is stored in `data/` for offline inspection (5.5 MB). CSV exports of the same counts, sample table, and gene annotation are also in `data/` for the Python companion; provenance is in `data/PROVENANCE.md`.
 
 ## Methods
 
@@ -66,9 +66,38 @@ Rscript R/run_analysis.R
 make install && make analysis
 ```
 
-The executed notebook is `notebooks/analysis.ipynb`. On Kaggle, upload that notebook, enable internet, and run top to bottom. `kaggle/kernel-metadata.json` is the API metadata (`KAGGLE_USERNAME` is a placeholder). After execution, copy the notebook into `kaggle/` if you push with `kaggle kernels push -p kaggle`.
+The executed R notebook is `notebooks/analysis.ipynb`. Outputs: `figures/` (PNG), `results/` (CSV and headline metrics), `data/airway_se.rds`.
 
-Outputs: `figures/` (PNG), `results/` (CSV and headline metrics), `data/airway_se.rds`.
+## Python version (Kaggle)
+
+Kaggle has ended R support: new R notebooks cannot be created, and existing R notebooks are view-only ([announcement](https://www.kaggle.com/discussions/product-announcements/751525)). The R/DESeq2 analysis remains the primary deliverable. The Kaggle-runnable companion is `notebooks/analysis_python.ipynb`.
+
+That notebook:
+
+- reads `data/airway_counts.csv` and `data/airway_samples.csv` from the raw GitHub URL of this repository
+- fits PyDESeq2 with the same paired design `~ cell + dex`
+- applies BH FDR control and apeGLM LFC shrinkage
+- runs PCA on PyDESeq2 VST counts, plus MA, volcano, and top-gene heatmap plots
+- runs Hallmark preranked GSEA with gseapy
+
+`kaggle/kernel-metadata.json` points at the Python notebook (`language: python`, internet enabled, no dataset attachment). Replace `KAGGLE_USERNAME` before pushing.
+
+Python run, same filter and design:
+
+- 16,139 genes tested; **3,877 genes at BH FDR < 5%** (2,102 up, 1,775 down)
+- R reference: 4,081 genes at FDR < 5%. Overlap 3,825; R only 256; Python only 52; Jaccard 0.925
+- Wald statistics correlate at 0.998; MLE log fold changes correlate at 1.000
+- `CRISPLD2` shrunken LFC 2.61 (approx. 95% CI 2.30 to 2.92)
+- PCA: PC1 39.6%, PC2 23.4%, treatment separates on PC1
+- Hallmark GSEA: 8 sets at FDR < 5%, led by adipogenesis (NES 1.94). NES values match the R ranking closely; gseapy's permutation FDR is more conservative, so fewer sets cross 5%
+
+The FDR difference is expected. PyDESeq2 is a Python reimplementation of DESeq2, not a byte-identical port. Dispersion fitting, Cook's filtering, and independent filtering can move borderline genes across the 0.05 threshold even when the Wald statistics agree. Use the R result as the reference gene count.
+
+```bash
+pip install -r requirements.txt
+python3 scripts/build_python_notebook.py
+jupyter nbconvert --to notebook --execute notebooks/analysis_python.ipynb --output analysis_python.ipynb
+```
 
 ## Skills demonstrated
 
@@ -79,4 +108,4 @@ Outputs: `figures/` (PNG), `results/` (CSV and headline metrics), `data/airway_s
 - apeglm fold-change shrinkage and Wald confidence intervals
 - MA / volcano plots and top-gene heatmaps
 - GO over-representation and Hallmark GSEA with explicit caveats
-- Reproducible R/Bioconductor workflow that also runs on Kaggle
+- Reproducible R/Bioconductor workflow, with a PyDESeq2 companion notebook for Kaggle

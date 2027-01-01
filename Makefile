@@ -9,6 +9,10 @@ analysis:
 notebook:
 	jupyter nbconvert --to notebook --execute notebooks/analysis.ipynb --output analysis.ipynb --ExecutePreprocessor.timeout=3600
 
+python-notebook:
+	python3 scripts/build_python_notebook.py
+	jupyter nbconvert --to notebook --execute notebooks/analysis_python.ipynb --output analysis_python.ipynb --ExecutePreprocessor.timeout=3600
+
 all: analysis
 
 clean:
