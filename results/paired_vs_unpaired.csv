@@ -1,0 +1,3 @@
+"model","genes_tested","fdr_5pct","fdr_5pct_lfc1"
+"Paired (~ cell + dex)",16139,4081,760
+"Unpaired (~ dex)",16111,2773,785

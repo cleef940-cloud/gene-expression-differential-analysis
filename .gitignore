@@ -1,0 +1,23 @@
+# R
+.Rhistory
+.RData
+.Rproj.user
+.Ruserdata
+*.Rproj
+
+# Jupyter
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local caches
+data/raw/
+*.tar.gz
+.httr-oauth
+
+# Temporary
+tmp/
+*.log

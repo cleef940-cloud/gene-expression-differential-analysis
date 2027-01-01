@@ -1,0 +1,37 @@
+Package: airwayDexAnalysis
+Title: Paired DESeq2 analysis of dexamethasone response in airway smooth muscle
+Version: 1.0.0
+Authors@R: person("cleef940-cloud", role = c("aut", "cre"))
+Description: Reproducible RNA-seq differential expression workflow for the
+    Himes et al. (2014) airway dataset. Covers QC, median-of-ratios
+    normalization, variance-stabilising transformation, paired DESeq2
+    modelling, Benjamini-Hochberg FDR control, apeglm log-fold-change
+    shrinkage, and GO / Hallmark enrichment.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends:
+    R (>= 4.3.0)
+Imports:
+    AnnotationDbi,
+    apeglm,
+    airway,
+    BiocManager,
+    clusterProfiler,
+    DESeq2,
+    dplyr,
+    enrichplot,
+    fgsea,
+    ggplot2,
+    ggrepel,
+    matrixStats,
+    org.Hs.eg.db,
+    pheatmap,
+    RColorBrewer,
+    scales,
+    SummarizedExperiment,
+    tibble,
+    tidyr
+Suggests:
+    IRkernel,
+    knitr,
+    rmarkdown

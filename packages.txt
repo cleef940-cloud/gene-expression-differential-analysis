@@ -1,0 +1,23 @@
+# Analysis dependencies. Install with: Rscript R/install_packages.R
+# CRAN
+BiocManager
+ggplot2
+dplyr
+tidyr
+tibble
+pheatmap
+RColorBrewer
+ggrepel
+matrixStats
+scales
+
+# Bioconductor
+DESeq2
+airway
+apeglm
+AnnotationDbi
+org.Hs.eg.db
+clusterProfiler
+enrichplot
+fgsea
+SummarizedExperiment
