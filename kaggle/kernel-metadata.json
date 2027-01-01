@@ -1,8 +1,8 @@
 {
   "id": "KAGGLE_USERNAME/gene-expression-differential-analysis",
-  "title": "Paired DESeq2 analysis of dexamethasone airway RNA-seq",
-  "code_file": "analysis.ipynb",
-  "language": "r",
+  "title": "Paired PyDESeq2 analysis of dexamethasone airway RNA-seq",
+  "code_file": "analysis_python.ipynb",
+  "language": "python",
   "kernel_type": "notebook",
   "is_private": false,
   "enable_gpu": false,
